@@ -24,3 +24,13 @@ Royal blue `#0066FF`, deep navy `#001B64`, emerald `#00B894`, gold `#FFC928`, wo
 ## Release status
 
 Initial development. Not yet approved for production financial records. Country tax and payroll configurations require independent jurisdiction-specific validation.
+
+## Live application
+
+The initial core release is available at https://mfaroaccounting.vercel.app. See [release verification](docs/RELEASE.md) for deployment and authenticated-access evidence, and [delivery guide](docs/DELIVERY.md) for setup and limitations.
+
+## Run locally
+
+Use Node.js 22 or later. Run npm ci, npm test, npm run build, then npm start. Copy .env.example to .env.local and configure only your Supabase project URL and publishable key. Open http://localhost:3000. Demo mode is available without cloud credentials.
+
+

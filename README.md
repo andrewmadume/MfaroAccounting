@@ -1,0 +1,26 @@
+# MfaroAccounting
+
+**Big Ideas. Smarter Accounting.**
+
+Mfaro Software accounting PWA. This repository is the authoritative source.
+
+## Delivery plan
+
+1. Core accounting: tenant isolation, authentication, onboarding, contacts, invoices, partial payments, expenses, double-entry ledger, statements and installable application shell.
+2. Operations: inventory, warehouses, POS, jobs, CRM, appointments, employees and assets.
+3. Advanced accounting: payroll, manufacturing, budgets, consolidation and authorised integrations.
+4. Commercial release: subscriptions, portals, AI review workflows, industry extensions and production hardening.
+
+Implementation is incremental. No banking, payment, payroll or tax integration is represented as live until configured and verified. See docs for architecture, database design, deployment and user guidance as implementation lands.
+
+## Architecture
+
+Next.js App Router and TypeScript on Vercel; Supabase Auth and PostgreSQL with row-level security. Financial mutations run in atomic database functions with fixed precision decimals, explicit authorisation, period locks and unique idempotency keys. Posted journals are immutable; corrections use reversals. The PWA caches only its public shell; financial writes require an authenticated online connection.
+
+## Design system
+
+Royal blue `#0066FF`, deep navy `#001B64`, emerald `#00B894`, gold `#FFC928`, workspace grey `#F4F6FA`, white and alert red `#DC3545`. Responsive grouped navigation, accessible forms, keyboard focus, compact financial tables and light/dark themes.
+
+## Release status
+
+Initial development. Not yet approved for production financial records. Country tax and payroll configurations require independent jurisdiction-specific validation.

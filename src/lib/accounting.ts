@@ -1,17 +1,18 @@
+import type {CustomerCredit,DocumentSettings,InvoiceDetails,PurchaseOrder,GoodsReceipt,SupplierBill,SupplierPayment,BankStatement,StatementLine} from './models';
 import Decimal from 'decimal.js';
 Decimal.set({ precision: 36, rounding: Decimal.ROUND_HALF_UP });
-export type Contact={id:string;name:string;email:string;kind:'customer'|'supplier';terms:number};
-export type Item={description:string;quantity:string;price:string;tax:string};
-export type Invoice={id:string;number:string;contactId:string;date:string;due:string;kind:'invoice'|'quotation';status:'draft'|'posted'|'void';items:Item[];total:string;tax:string;net:string;paid:string};
+export type Contact={id:string;name:string;email:string;kind:'customer'|'supplier';terms:number;address?:string;deliveryAddress?:string;taxNumber?:string};
+export type Item={description:string;quantity:string;price:string;tax:string;sku?:string};
+export type Invoice={id:string;number:string;contactId:string;date:string;due:string;kind:'invoice'|'quotation';status:'draft'|'posted'|'void';items:Item[];total:string;tax:string;net:string;paid:string;credited?:string;details?:InvoiceDetails};
 export type Expense={id:string;description:string;date:string;amount:string;account:string};
 export type Line={account:string;debit:string;credit:string};
 export type Journal={id:string;date:string;description:string;source:string;lines:Line[];reversalOf?:string};
-export type Company={id:string;name:string;currency:string;country:string;yearStart:string;lockedThrough:string;modules:string[]};
-export type Books={company:Company;contacts:Contact[];invoices:Invoice[];expenses:Expense[];journals:Journal[];keys:string[]};
+export type Company={id:string;name:string;currency:string;country:string;yearStart:string;lockedThrough:string;modules:string[];documents?:DocumentSettings};
+export type Books={company:Company;contacts:Contact[];invoices:Invoice[];expenses:Expense[];journals:Journal[];keys:string[];schemaVersion?:number;customerCredits?:CustomerCredit[];purchaseSequence?:number;purchaseOrders?:PurchaseOrder[];receipts?:GoodsReceipt[];bills?:SupplierBill[];supplierPayments?:SupplierPayment[];statements?:BankStatement[];statementLines?:StatementLine[];commandPayloads?:Record<string,string>};
 export type Action={type:string;key:string;[key:string]:unknown};
 export const accounts:Record<string,{name:string;type:string}>={
  '1000':{name:'Bank & cash',type:'asset'},'1100':{name:'Accounts receivable',type:'asset'},
- '1500':{name:'Equipment',type:'asset'},'2000':{name:'Accounts payable',type:'liability'},
+ '2200':{name:'Customer credits payable',type:'liability'},'1200':{name:'Input tax receivable',type:'asset'},'1500':{name:'Equipment',type:'asset'},'2000':{name:'Accounts payable',type:'liability'},
  '2100':{name:'Tax payable',type:'liability'},'3000':{name:'Owner’s equity',type:'equity'},
  '4000':{name:'Sales revenue',type:'income'},'5000':{name:'Cost of sales',type:'expense'},
  '6100':{name:'Operating expenses',type:'expense'},'6200':{name:'Salaries & wages',type:'expense'},'6300':{name:'Rent & utilities',type:'expense'}

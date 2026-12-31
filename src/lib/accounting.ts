@@ -7,8 +7,8 @@ export type Invoice={id:string;number:string;contactId:string;date:string;due:st
 export type Expense={id:string;description:string;date:string;amount:string;account:string};
 export type Line={account:string;debit:string;credit:string};
 export type Journal={id:string;date:string;description:string;source:string;lines:Line[];reversalOf?:string};
-export type Company={id:string;name:string;currency:string;country:string;yearStart:string;lockedThrough:string;modules:string[];documents?:DocumentSettings};
-export type Books={company:Company;contacts:Contact[];invoices:Invoice[];expenses:Expense[];journals:Journal[];keys:string[];schemaVersion?:number;customerCredits?:CustomerCredit[];purchaseSequence?:number;purchaseOrders?:PurchaseOrder[];receipts?:GoodsReceipt[];bills?:SupplierBill[];supplierPayments?:SupplierPayment[];statements?:BankStatement[];statementLines?:StatementLine[];commandPayloads?:Record<string,string>};
+export type Company={id:string;name:string;currency:string;country:string;yearStart:string;lockedThrough:string;modules:string[];requireMfa?:boolean;documents?:DocumentSettings};
+export type Books={company:Company;contacts:Contact[];invoices:Invoice[];expenses:Expense[];journals:Journal[];keys:string[];securityVersion?:number;expenseRequests?:ExpenseRequest[];schemaVersion?:number;customerCredits?:CustomerCredit[];purchaseSequence?:number;purchaseOrders?:PurchaseOrder[];receipts?:GoodsReceipt[];bills?:SupplierBill[];supplierPayments?:SupplierPayment[];statements?:BankStatement[];statementLines?:StatementLine[];commandPayloads?:Record<string,string>};
 export type Action={type:string;key:string;[key:string]:unknown};
 export const accounts:Record<string,{name:string;type:string}>={
  '1000':{name:'Bank & cash',type:'asset'},'1100':{name:'Accounts receivable',type:'asset'},
@@ -81,3 +81,5 @@ export function seedBooks():Books{
  for(const [description,amount,account] of [['Office rent','8500','6300'],['Team salaries','18600','6200'],['Software subscriptions','1450','6100']]){const e={id:id(),description,amount,account,date:now};b=reduceBooks(b,{type:'expense',key:id(),date:now,expense:e});}
  return b;
 }
+
+export type ExpenseRequest=Expense&{status:'pending'|'approved'|'rejected';createdBy?:string};

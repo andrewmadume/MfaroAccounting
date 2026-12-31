@@ -1,6 +1,6 @@
 # Core delivery status
 
-The signed-in Supabase project is `kuhjmenekmhteyvwwvoh` in Dumexie Technologies (eu-central-1). It was already created when setup resumed. Public schema inspected and empty. The core migration was applied successfully through the signed-in SQL Editor after explicit approval. A live verification query confirmed 12 accounting tables with row-level security enabled on every table. Public project configuration is saved locally in ignored .env.local.
+The signed-in Supabase project is `kuhjmenekmhteyvwwvoh` in Dumexie Technologies (eu-central-1). It was already created when setup resumed. The original public schema was inspected before the core migration. The core migration was applied successfully through the signed-in SQL Editor after explicit approval. A live verification query confirmed 12 accounting tables with row-level security enabled on every table. Public project configuration is saved locally in ignored .env.local.
 
 Implemented locally: responsive Next.js workspace, local IndexedDB demo, contact CRUD and CSV exchange, draft invoices and quotations, quotation conversion, invoice posting, partial payments, cash expenses, manual journals, reversals for non-invoice journals, ledger, P&L, balance sheet, trial balance, receivables ageing, PDF invoices, manifest and offline fallback. Live Supabase Auth and RPC adapters are configured and verified through an authenticated owner workspace, company settings, existing ledger records and persistence after a full reload. See RELEASE.md for evidence and limits.
 
@@ -16,7 +16,7 @@ Apply `supabase/migrations/20261231023126_core_accounting.sql` to an empty Supab
 
 Roles: owner configures company and explicitly approves own work; accountant posts but cannot issue their own invoice drafts; clerk maintains contacts and drafts; auditor reads only. Membership provisioning is administrative in v0.1. Complete maker-checker queues for all sensitive transactions are a future requirement.
 
-Money uses decimal.js in the demo and numeric in PostgreSQL. v0.1 supports two-decimal base currencies only. Financial reports derive from journals. Tax rates are manual inputs, not verified statutory configurations. No reopening of accounting periods or invoice credit notes/refunds are available.
+Money uses decimal.js in the demo and numeric in PostgreSQL. v0.1 supports two-decimal base currencies only. Financial reports derive from journals. Tax rates are manual inputs, not verified statutory configurations. No reopening of accounting periods is available. The Phase 1 extension adds full customer credit notes and recorded refunds; see PHASE1.md.
 
 ## User workflow
 
@@ -24,7 +24,7 @@ Create a customer. Create a draft invoice with lines and tax rates. Approve and 
 
 ## Roadmap
 
-Complete Phase 1: secure live onboarding, MFA enforcement, approvals, procurement, reconciliation, credit notes/refunds, integration tests and deployment. Phase 2: inventory/warehouses/POS/projects/CRM/appointments/employees/assets. Phase 3: payroll/manufacturing/budgets/consolidation/Mfaro integrations. Phase 4: subscriptions/portals/AI/industry extensions and operational hardening.
+Complete Phase 1: secure live onboarding, MFA enforcement, broader approval queues and operational hardening. The Phase 1 extension implements procurement, reconciliation, full customer credits/refunds, additional reporting and integration/browser tests; see PHASE1.md. Phase 2: inventory/warehouses/POS/projects/CRM/appointments/employees/assets. Phase 3: payroll/manufacturing/budgets/consolidation/Mfaro integrations. Phase 4: subscriptions/portals/AI/industry extensions and operational hardening.
 
 ## Deployment runbook
 
@@ -32,3 +32,7 @@ Use the official andrewmadume/MfaroAccounting repository only. Connect it to Ver
 
 
 
+
+## Phase 1 extension
+
+See [PHASE1.md](PHASE1.md) for invoice templates, purchases, bank reconciliation, full customer credits/refunds, reports, RPC contracts, limitations and the additive migration/deployment runbook. This extends functional coverage without declaring the system approved for production financial use. Invitation management, database MFA enforcement, recovery/role end-to-end verification, private attachments, pagination, backup/restore drills, monitoring and external security review remain.

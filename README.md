@@ -34,3 +34,7 @@ The initial core release is available at https://mfaroaccounting.vercel.app. See
 Use Node.js 22 or later. Run npm ci, npm test, npm run build, then npm start. Copy .env.example to .env.local and configure only your Supabase project URL and publishable key. Open http://localhost:3000. Demo mode is available without cloud credentials.
 
 
+
+## Phase 1 accounting workflows
+
+Invoice templates, procurement, supplier bills/payments, reviewed CSV bank reconciliation, full customer credits/refunds, payables ageing and cash flow are described in [the Phase 1 guide](docs/PHASE1.md). Apply the extension migration after the core schema before using these live features.

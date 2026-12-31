@@ -1,8 +1,8 @@
 # Core delivery status
 
-The signed-in Supabase project is `kuhjmenekmhteyvwwvoh` in Dumexie Technologies (eu-central-1). It was already created when setup resumed. Public schema inspected and empty. No database changes have been applied yet.
+The signed-in Supabase project is `kuhjmenekmhteyvwwvoh` in Dumexie Technologies (eu-central-1). It was already created when setup resumed. Public schema inspected and empty. The core migration was applied successfully through the signed-in SQL Editor after explicit approval. A live verification query confirmed 12 accounting tables with row-level security enabled on every table. Public project configuration is saved locally in ignored .env.local.
 
-Implemented locally: responsive Next.js workspace, local IndexedDB demo, contact CRUD and CSV exchange, draft invoices and quotations, quotation conversion, invoice posting, partial payments, cash expenses, manual journals, reversals for non-invoice journals, ledger, P&L, balance sheet, trial balance, receivables ageing, PDF invoices, manifest and offline fallback. Live Supabase Auth and RPC adapters are implemented but not configured or end-to-end verified.
+Implemented locally: responsive Next.js workspace, local IndexedDB demo, contact CRUD and CSV exchange, draft invoices and quotations, quotation conversion, invoice posting, partial payments, cash expenses, manual journals, reversals for non-invoice journals, ledger, P&L, balance sheet, trial balance, receivables ageing, PDF invoices, manifest and offline fallback. Live Supabase Auth and RPC adapters are configured locally but not yet end-to-end verified.
 
 Not production-ready: cloud migrations, public environment configuration, generated raster icons, authentication email/redirect configuration, private document storage, invitation management, pagination, MFA database enforcement, rate limiting and production security review remain. Advanced modules and integrations are planned, not implemented. No live banking, tax, payroll or payments integration exists.
 
@@ -29,3 +29,4 @@ Complete Phase 1: secure live onboarding, MFA enforcement, approvals, procuremen
 ## Deployment runbook
 
 Use the official andrewmadume/MfaroAccounting repository only. Connect it to Vercel with preview builds; main production releases must be gated by successful tests/build. Use separate Supabase projects for staging and production. Set the public URL and publishable key in Vercel. Configure Supabase Site URL and allowlisted auth redirects to match the deployment. Enable email confirmation, strong password rules, Auth rate limits and custom SMTP. Require verified MFA in database authorization before production financial records. Keep public schema grants minimal and inspect database advisors. Configure backups and test restoration, retention/export procedures and monitoring. Review POPIA applicability and country tax/payroll rules with qualified advisers. Do not enable production financial use before those controls are verified.
+

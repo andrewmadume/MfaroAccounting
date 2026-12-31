@@ -21,8 +21,9 @@ The deployed demo workspace opens successfully. A local-only invoice draft calcu
 
 Vercel runtime logs contained no error/fatal entries in the 30-minute post-deployment scan. This application uses static hosting with Supabase client requests, so absence of Vercel function logs does not establish the absence of client or database failures. No log drains or external monitoring are configured.
 
-## Verification still requiring the account owner
+## Authenticated verification completed
 
-Complete signup/email confirmation and sign in to the application (the application account is separate from the Supabase dashboard login). Positive live session establishment, authenticated company onboarding and persistence must be observed before claiming successful end-to-end sign-in verification. No email address, password, account, or fake session was manufactured for that check.
+After the account owner completed sign-in and company setup, the live authenticated workspace was verified. Company profile, country, base currency, financial-year start, enabled modules and owner membership were visible in Settings. A full reload revalidated the session and loaded the same company and existing records from Supabase. Existing invoice and partial-payment journals balanced; receivables ageing matched the invoice outstanding balance; trial balance and balance-sheet reconciliation each showed zero difference. No browser console errors were observed. Verification was read-only: no company settings, financial records or period locks were changed. Business identifiers and financial values are excluded from this public release record. This verifies one owner session; further role, MFA and recovery-flow checks remain part of production hardening.
 
-The app is an initial core release, not approved for real financial records. Outstanding controls and modules are documented in DELIVERY.md. PR #1 remains a draft pending positive live sign-in verification and remaining release review. No source branch was merged automatically.
+The app is an initial core release, not approved for real financial records. Outstanding controls and modules are documented in DELIVERY.md. PR #1 remains a draft pending the remaining release review and production controls. No source branch was merged automatically.
+

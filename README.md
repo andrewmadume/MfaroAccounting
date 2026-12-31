@@ -38,3 +38,5 @@ Use Node.js 22 or later. Run npm ci, npm test, npm run build, then npm start. Co
 ## Phase 1 accounting workflows
 
 Invoice templates, procurement, supplier bills/payments, reviewed CSV bank reconciliation, full customer credits/refunds, payables ageing and cash flow are described in [the Phase 1 guide](docs/PHASE1.md). Apply the extension migration after the core schema before using these live features.
+
+See [security and administration](docs/SECURITY.md) for the session/MFA policy, team invitations, expense approvals, private attachments, audit paging and remaining operational gates.

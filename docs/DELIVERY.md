@@ -4,7 +4,7 @@ The signed-in Supabase project is `kuhjmenekmhteyvwwvoh` in Dumexie Technologies
 
 Implemented locally: responsive Next.js workspace, local IndexedDB demo, contact CRUD and CSV exchange, draft invoices and quotations, quotation conversion, invoice posting, partial payments, cash expenses, manual journals, reversals for non-invoice journals, ledger, P&L, balance sheet, trial balance, receivables ageing, PDF invoices, manifest and offline fallback. Live Supabase Auth and RPC adapters are configured and verified through an authenticated owner workspace, company settings, existing ledger records and persistence after a full reload. See RELEASE.md for evidence and limits.
 
-The initial application is deployed to Vercel and configured for live Supabase Auth; see RELEASE.md for verification evidence. Not production-ready: additional role/MFA/recovery end-to-end verification, private document storage, invitation management, pagination, MFA database enforcement, production rate-limit validation and security review remain. Advanced modules and integrations are planned, not implemented. No live banking, tax, payroll or payments integration exists.
+The initial application is deployed to Vercel and configured for live Supabase Auth; see RELEASE.md for verification evidence. Not production-ready: additional role/MFA/recovery end-to-end verification, full data-list pagination, owner activation of the implemented MFA policy, production rate-limit validation and security review remain. Advanced modules and integrations are planned, not implemented. No live banking, tax, payroll or payments integration exists.
 
 ## Local run
 
@@ -35,4 +35,6 @@ Use the official andrewmadume/MfaroAccounting repository only. Connect it to Ver
 
 ## Phase 1 extension
 
-See [PHASE1.md](PHASE1.md) for invoice templates, purchases, bank reconciliation, full customer credits/refunds, reports, RPC contracts, limitations and the additive migration/deployment runbook. This extends functional coverage without declaring the system approved for production financial use. Invitation management, database MFA enforcement, recovery/role end-to-end verification, private attachments, pagination, backup/restore drills, monitoring and external security review remain.
+See [PHASE1.md](PHASE1.md) for invoice templates, purchases, bank reconciliation, full customer credits/refunds, reports, RPC contracts, limitations and the additive migration/deployment runbook. This extends functional coverage without declaring the system approved for production financial use. Session/MFA enforcement, owner-managed invitations, expense approvals and private attachments are implemented by the security extension. Owner MFA activation, recovery/role end-to-end verification, full financial-data pagination, backup/restore drills, monitoring and external security review remain.
+
+See [security and administration](SECURITY.md) for the session/MFA policy, team invitations, expense approvals, private attachments, audit paging and remaining operational gates.

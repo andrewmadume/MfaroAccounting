@@ -1,7 +1,7 @@
 import Decimal from 'decimal.js';
 import {accounts,assertBalanced,balance,Books,id,Item,Journal,Line,money,totals} from './accounting';
 import {documentDefaults,DocumentSettings} from './models';
-export function normalizeBooks(b:Books){return {...b,company:{...b.company,documents:{...documentDefaults,...b.company.documents}},customerCredits:b.customerCredits||[],purchaseSequence:b.purchaseSequence||0,purchaseOrders:b.purchaseOrders||[],receipts:b.receipts||[],bills:b.bills||[],supplierPayments:b.supplierPayments||[],statements:b.statements||[],statementLines:b.statementLines||[],commandPayloads:b.commandPayloads||{}};}
+export function normalizeBooks(b:Books){return {...b,company:{...b.company,documents:{...documentDefaults,...b.company.documents}},expenseRequests:b.expenseRequests||[],customerCredits:b.customerCredits||[],purchaseSequence:b.purchaseSequence||0,purchaseOrders:b.purchaseOrders||[],receipts:b.receipts||[],bills:b.bills||[],supplierPayments:b.supplierPayments||[],statements:b.statements||[],statementLines:b.statementLines||[],commandPayloads:b.commandPayloads||{}};}
 export type CompleteBooks=ReturnType<typeof normalizeBooks>;
 export function dateValue(value:unknown,label='Date'){
  const s=String(value||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||Number.isNaN(Date.parse(s))||new Date(s).toISOString().slice(0,10)!==s)throw new Error(`${label} must be a valid date.`);return s;

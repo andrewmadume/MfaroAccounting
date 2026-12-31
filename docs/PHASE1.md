@@ -78,3 +78,5 @@ Run `npm ci --ignore-scripts`, `npm test`, `npm run typecheck`, `npm run build`,
 The feature branch produces a Vercel preview. Apply the reviewed extension to the existing Supabase project before merging to main. Verify table RLS/grants, authenticated snapshots and unchanged original ledger aggregates using read-only queries. Wait for GitHub CI and the Vercel preview build to succeed, then merge. Main triggers the production build with `npm test && npm run build`. Verify the released commit and authenticated feature access after deployment.
 
 The legacy snapshot/mutation functions remain private for compatibility within the migration. Rolling the frontend back to the preceding deployment is possible; do not destructively roll back financial schema after new documents have been posted. Make corrective forward migrations. Existing production hardening gaps in DELIVERY.md remain separate release requirements.
+
+See [security and administration](SECURITY.md) for the session/MFA policy, team invitations, expense approvals, private attachments, audit paging and remaining operational gates.
